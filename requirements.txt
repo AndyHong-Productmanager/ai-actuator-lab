@@ -2,3 +2,4 @@ playwright
 pyautogui
 pillow
 mcp[cli]>=2
+opencv-python
