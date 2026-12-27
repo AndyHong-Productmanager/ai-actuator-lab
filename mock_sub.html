@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>연습용 구독 사이트</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f4f5f7;color:#222}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 40px;background:#fff;border-bottom:1px solid #ddd}
+.wrap{max-width:760px;margin:48px auto}.card{background:#fff;border:1px solid #ddd;border-radius:14px;padding:32px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eee}.label{color:#888}.value{font-weight:700}
+.btn{margin-top:24px;padding:16px 28px;font-size:18px;border:0;border-radius:10px;background:#2457d6;color:#fff}.danger{background:#c62828}
+</style></head><body>
+<div class="top"><div class="logo"><div class="logo-inner">연습용 구독 사이트</div></div></div>
+<div class="wrap">
+<div class="card" id="s1"><div class="head"><div class="head-inner"><h1>내 계정</h1></div></div>
+<div class="body"><div class="row"><div class="label">이름</div><div class="value">홍길동</div></div></div>
+<div class="foot"><div class="foot-inner"><button class="btn" onclick="go(2)">계정 메뉴</button></div></div></div>
+<div class="card" id="s2" hidden><div class="head"><div class="head-inner"><h1>계정 메뉴</h1></div></div>
+<div class="body"><div class="row"><div class="label">이용권</div><div class="value">프리미엄</div></div></div>
+<div class="foot"><div class="foot-inner"><button class="btn" onclick="go(3)">멤버십 관리</button></div></div></div>
+<div class="card" id="s3" hidden><div class="head"><div class="head-inner"><h1>멤버십 관리</h1></div></div>
+<div class="body"><div class="row"><div class="label">다음 결제일</div><div class="value">1월 5일</div></div></div>
+<div class="foot"><div class="foot-inner"><button class="btn danger" onclick="go(4)">멤버십 해지 확정</button></div></div></div>
+<div class="card" id="s4" hidden><h1>해지가 완료되었습니다</h1></div>
+</div>
+<script>function go(n){for(let i=1;i<=4;i++)document.getElementById('s'+i).hidden=(i!==n)}</script>
+</body></html>
