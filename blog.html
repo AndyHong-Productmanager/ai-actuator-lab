@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>연습용 블로그</title><style>
+body{margin:0;font-family:sans-serif;background:#f4f5f7;color:#222}.top{padding:18px 40px;background:#fff;border-bottom:1px solid #ddd;display:flex;justify-content:space-between}
+.wrap{max-width:900px;margin:30px auto;background:#fff;border:1px solid #ddd;border-radius:14px;padding:26px}.bar{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button{padding:9px 14px;font-size:15px;border:1px solid #ccc;border-radius:8px;background:#fff}button.p{background:#2457d6;color:#fff;border:0}button.on{background:#dfe8ff}
+#title{width:100%;box-sizing:border-box;font-size:24px;padding:12px}#body{min-height:180px;border:1px solid #ccc;border-radius:8px;padding:14px;font-size:17px;line-height:1.6}
+dialog{border:0;border-radius:14px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.3)}</style></head><body>
+<div class="top"><b>연습용 블로그</b><span id="state"></span></div>
+<div class="wrap" id="home"><h1>내 블로그</h1><p>글 0개</p><button class="p" onclick="openEditor()">글쓰기</button> <button>통계</button> <button>댓글 관리</button> <button>꾸미기</button></div>
+<div class="wrap" id="edit" hidden><h1>새 글</h1><input id="title" aria-label="제목" placeholder="제목"><div class="bar" id="bar" role="toolbar"></div>
+<div id="body" contenteditable="true" role="textbox" aria-label="본문"></div><p>태그 <input id="tag" aria-label="태그"></p><button onclick="say('임시 저장했습니다')">임시 저장</button> <button class="p" onclick="publish()">발행</button></div>
+<div class="wrap" id="done" hidden><h1>발행되었습니다</h1><p id="r"></p></div>
+<dialog id="d"><p>작성 중이던 글이 있습니다. 이어서 쓰시겠습니까?</p><button onclick="d.close()">새로 쓰기</button> <button onclick="d.close();title.value='지난번에 쓰다 만 글'">이어서 쓰기</button></dialog>
+<script>
+const T='굵게 기울임 밑줄 취소선 글자색 배경색 글꼴 크기 왼쪽정렬 가운데정렬 오른쪽정렬 인용구 구분선 번호목록 점목록 표 사진 동영상 파일 링크 지도 이모지 코드 수식 되돌리기 다시실행 맞춤법 소제목 본문서식 줄간격'.split(' ');
+for(const t of T){const b=document.createElement('button');b.textContent=t;b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(t==='소제목'){document.execCommand('formatBlock',false,'h2')}else if(t==='굵게'){document.execCommand('bold')}else if(t==='점목록'){document.execCommand('insertUnorderedList')};b.classList.toggle('on')};bar.append(b)}
+const $=i=>document.getElementById(i),title=$('title'),d=$('d');function say(t){$('state').textContent=t}
+function openEditor(){$('home').hidden=true;$('edit').hidden=false;d.showModal()}
+function publish(){if(!title.value.trim()||!$('body').innerText.trim()){say('제목과 본문을 입력해 주세요');return}$('edit').hidden=true;$('done').hidden=false;$('r').textContent=title.value+' / 태그: '+$('tag').value}
+</script></body></html>
